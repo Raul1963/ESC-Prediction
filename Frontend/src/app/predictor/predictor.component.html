@@ -1,0 +1,29 @@
+<div class="container">
+    <h2>ESC Prediction (WAV Upload)</h2>
+
+    <div class="upload-section">
+        <input type="file" (change)="onFileSelected($event)" accept=".wav" />
+
+        <button (click)="onUpload()" [disabled]="!selectedFile() || isLoading()">
+            @if (isLoading()) {
+                Predicting...
+            } @else {
+                Get Prediction
+            }
+        </button>
+    </div>
+
+    @if (errorMessage()) {
+        <div class="error">
+            {{ errorMessage() }}
+        </div>
+    }
+
+    @if (predictionResult(); as result) {
+        <div class="result">
+            <h3>Prediction Result</h3>
+            <p><strong>Label:</strong> {{ result.prediction }}</p>
+            <p><strong>Confidence:</strong> {{ result.confidence | percent }}</p>
+        </div>
+    }
+</div>
